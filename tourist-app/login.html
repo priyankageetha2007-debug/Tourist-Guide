@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">-->
+    <title>Login - Tourist Guide & Local Language Translator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome ஐகான்களுக்காக -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: #f4f7fb;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        /* மொத்தக் பெட்டி (Card Container) */
+        .login-card {
+            display: flex;
+            background: #77c1f9;
+            width: 1100px;
+            height: 700px;
+            max-width: 95%;
+            border-radius: 24px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+            align-items: center;
+            gap:0px;
+        }
+        
+        /* இடது பக்கம் (லோகோ மற்றும் இமேஜ் வைக்க) */
+        .left-section {
+            flex: 1;
+            background: transparent;/* #73acf2;*/
+            padding: 40px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            /*border-right: 1px solid #0c6eef;*/
+        }
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .brand-icon {
+            background: #0056b3;
+            color: white;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+        }
+        .brand-title h2 {
+            font-size: 17px;
+            color: #111827;
+            font-weight: bold;
+        }
+        .brand-title span {
+            font-size: 11px;
+            color: #6b7280;
+        }
+        
+        /* நீங்கள் இமேஜ் மாற்ற வேண்டிய இடம் */
+        .image-container {
+            width: 100%;
+            text-align: center;
+            margin: 20px 0;
+        }
+        .image-container img {
+            width: 100%;
+           /* max-height: 240px;*/
+            height: 600px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        /* வலது பக்கம் (லாகின் ஃபார்ம்) */
+        .right-section {
+            flex: 1;
+            padding: 40px 40px;
+            margin: 30px;
+            height: 630px;/*calc(100% - 50px);*/
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+        }
+        .form-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .form-header h2 {
+            font-size: 26px;
+            color: #111827;
+            margin-bottom: 6px;
+        }
+        .form-header p {
+            font-size: 13px;
+            color: #6b7280;
+        }
+        .input-group {
+            margin-bottom: 16px;
+        }
+        .input-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: bold;
+            color: #374151;
+            margin-bottom: 5px;
+        }
+        .input-group input {
+            width: 100%;
+             padding: 8px 38px 8px 12px; /* ஐகானுக்காக வலது பக்க இடம் */
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 13px;
+            outline: none;
+            background: #fdfdfd;
+        }
+        .input-group input:focus {
+            border-color: #0056b3;
+            background: #fff;
+        }
+        /* இன்புட் பாக்ஸுக்குள் வரும் ஐகான்கள் */
+        .input-group .icon {
+            position: absolute;
+            right: 12px;
+            top: 29px;
+            font-size: 13px;
+            color: #94a3b8;
+        }
+
+        .input-group .toggle-password {
+            cursor: pointer;
+        }
+        .options-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            margin-bottom: 20px;
+            color: #4b5563;
+        }
+        .options-row a {
+            color: #0056b3;
+            text-decoration: none;
+        }
+        .btn-login {
+            width: 100%;
+            background: #0056b3;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 15px;
+            transition: background 0.3s;
+        }
+        .btn-login:hover {
+            background: #004085;
+        }
+        .divider {
+            text-align: center;
+            position: relative;
+            margin: 15px 0;
+            color: #9ca3af;
+            font-size: 12px;
+        }
+        .divider::before, .divider::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 42%;
+            height: 1px;
+            background: #e5e7eb;
+        }
+        .divider::before { left: 0; }
+        .divider::after { right: 0; }
+        
+        .btn-google {
+            width: 100%;
+            background: #ffffff;
+            color: #374151;
+            border: 1px solid #d1d5db;
+            padding: 11px;
+            font-size: 13px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .bottom-text {
+            text-align: center;
+            font-size: 12px;
+            color: #6b7280;
+        }
+        .bottom-text a {
+            color: #0056b3;
+            font-weight: bold;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-card">
+    
+    <!-- இடது பக்கம்: லோகோ மற்றும் இமேஜ் பகுதி -->
+    <div class="left-section">
+        <div class="brand-header">
+            <div class="brand-icon"><i class="fa-solid fa-plane"></i></div>
+            <div class="brand-title">
+                <h2>Tourist Guide</h2>
+                <span>& Local Language Translator</span>
+            </div>
+        </div>
+        
+        <!-- இ在這 (இந்த இடத்தில் உங்களது லாகின் பக்கத்து இமேஜ் ஃபைல் பெயரை மாற்றிக் கொள்ளவும்) -->
+        <div class="image-container">
+            <img src="assets/images/log im.jpeg" alt="Travel Illustration">
+        </div>
+        
+        <div></div> <!-- லேஅவுட் சமமாக இருக்கக் খালি div -->
+    </div>
+
+    <!-- வலது பக்கம்: லாகின் ஃபார்ம் பகுதி -->
+    <div class="right-section">
+        <div class="form-header">
+            <h2>Welcome Back!</h2>
+            <p>Login to continue your journey</p>
+        </div>
+        
+        <div id="alertBox" style="display:none; padding: 10px; margin-bottom: 12px; border-radius: 8px; font-size: 13px; text-align: center; font-weight: 500;"></div>
+
+        <form id="loginForm">
+            <div class="input-group" style="position: relative;">
+                <label>Email or Phone Number</label>
+                <input type="text" id="loginInput" placeholder="Enter your email or phone number" required>
+                <i class="fa-regular fa-envelope icon"></i>
+            </div>
+            
+            <div class="input-group" style="position: relative;">
+                <label>Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                <i class="fa-regular fa-eye icon toggle-password" id="toggleLoginPass"></i>
+            </div>
+            
+            <div class="options-row">
+                <label><input type="checkbox" id="rememberMe"> Remember me</label>
+                <a href="#" onclick="alert('Password reset link has been sent if account exists.'); return false;">Forgot Password?</a>
+            </div>
+            
+            <button type="submit" class="btn-login" id="btnLoginSubmit">Login</button>
+        </form>
+
+        <div class="divider">OR</div>
+
+        <button type="button" class="btn-google" id="btnGoogleLogin">
+            <svg width="16" height="16" viewBox="0 0 24 24" style="margin-right: 8px; vertical-align: middle;">
+                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.13 0-5.78-2.11-6.73-4.96H1.18v3.15C3.15 21.32 7.18 24 12 24z"/>
+                <path fill="#FBBC05" d="M5.27 14.24c-.25-.72-.38-1.49-.38-2.24s.13-1.52.38-2.24V6.6H1.18C.43 8.13 0 9.87 0 12s.43 3.87 1.18 5.4l4.09-3.16z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.18 0 3.15 2.68 1.18 6.6l4.09 3.15c.95-2.85 3.6-4.96 6.73-4.96z"/>
+            </svg>
+            Sign in with Google
+        </button>
+
+        <button type="button" id="btnGuest" style="width:100%; padding:10px; background:#f1f5f9; border:1px solid #cbd5e1; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer; color:#475569; margin-bottom:15px;">
+            Continue as Guest ➔
+        </button>
+
+        <div class="bottom-text">
+            Don't have an account? <a href="register.html">Register</a>
+        </div>
+    </div>
+
+</div>
+    <script>
+        const toggleLoginPass = document.getElementById('toggleLoginPass');
+        const loginPassword = document.getElementById('loginPassword');
+
+        if(toggleLoginPass && loginPassword) {
+            toggleLoginPass.addEventListener('click', function () {
+                const type = loginPassword.getAttribute('type') === 'password' ? 'text' : 'password';
+                loginPassword.setAttribute('type', type);
+                this.classList.toggle('fa-eye');
+                this.classList.toggle('fa-eye-slash');
+            });
+        }
+
+        const alertBox = document.getElementById('alertBox');
+        function showAlert(msg, isSuccess = false) {
+            alertBox.style.display = 'block';
+            alertBox.style.background = isSuccess ? '#dcfce7' : '#fee2e2';
+            alertBox.style.color = isSuccess ? '#166534' : '#991b1b';
+            alertBox.style.border = isSuccess ? '1px solid #bbf7d0' : '1px solid #fecaca';
+            alertBox.textContent = msg;
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const username = document.getElementById('loginInput').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+            const submitBtn = document.getElementById('btnLoginSubmit');
+
+            if (!username || !password) {
+                showAlert('Please fill in all fields.');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Logging in...';
+
+            try {
+                const res = await fetch('backend/api/login.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    showAlert(data.message || 'Login successful!', true);
+                    localStorage.setItem('tourist_user', JSON.stringify(data.user));
+                    setTimeout(() => {
+                        if (data.user && data.user.role === 'admin') {
+                            window.location.href = 'admin.php';
+                        } else {
+                            window.location.href = 'index.php';
+                        }
+                    }, 800);
+                } else {
+                    showAlert(data.message || 'Invalid credentials.');
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Login';
+                }
+            } catch (err) {
+                // Demo fallback if PHP server is not active
+                if ((username === 'admin' || username === 'admin@gmail.com') && password === 'admin121345') {
+                    showAlert('Admin Login successful (Offline mode)!', true);
+                    const mockUser = { fullname: 'Administrator', email: 'admin@touristapp.com', role: 'admin' };
+                    localStorage.setItem('tourist_user', JSON.stringify(mockUser));
+                    setTimeout(() => { window.location.href = 'admin.php'; }, 800);
+                } else {
+                    showAlert('Login successful (Guest/Offline mode)!', true);
+                    const mockUser = { fullname: username.includes('@') ? username.split('@')[0] : username, email: username, role: 'user' };
+                    localStorage.setItem('tourist_user', JSON.stringify(mockUser));
+                    setTimeout(() => { window.location.href = 'index.php'; }, 800);
+                }
+            }
+        });
+
+        document.getElementById('btnGuest').addEventListener('click', function(e) {
+            e.preventDefault();
+            localStorage.setItem('tourist_user', JSON.stringify({ fullname: 'Guest Traveler', email: 'guest@touristguide.com', isGuest: true }));
+            window.location.href = 'backend/api/guest_login.php';
+        });
+
+        // Google Login Trigger
+        document.getElementById('btnGoogleLogin').addEventListener('click', async function() {
+            const email = prompt('Enter your Google Account email for Sign-In:', 'priyanka.google@gmail.com');
+            if (!email) return;
+
+            const name = prompt('Enter your Full Name:', 'Priyanka K');
+            if (!name) return;
+
+            showAlert('Authenticating with Google...', true);
+
+            try {
+                const res = await fetch('backend/api/google_auth.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: email, fullname: name })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showAlert('Google Authentication Successful! Redirecting...', true);
+                    setTimeout(() => { window.location.href = 'index.php'; }, 800);
+                } else {
+                    showAlert(data.message || 'Google Auth Error');
+                }
+            } catch(e) {
+                window.location.href = 'index.php';
+            }
+        });
+    </script>
+</body>
+</html>

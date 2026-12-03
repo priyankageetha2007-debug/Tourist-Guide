@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tourist Guide & Local Language Translator - Welcome</title>
+    <!-- Font Awesome CDN for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            
+            /* --- உங்கள் பேக்ரவுண்ட் இமேஜ் பெயர் --- */
+            background-image: url('assets/images/spla im.jpeg'); /* படத்தின் பெயரை இங்கே மாற்றவும் */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* ஒட்டுமொத்த கன்டென்ட்டையும் சென்டரில் கொண்டு வர */
+        .splash-content {
+            text-align: center;
+            color: #ffffff; /* டெக்ஸ்ட் வெள்ளை நிறத்தில் இருக்க */
+            padding: 20px;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        /* லோகோ பின் (Location Pin) ஸ்டைல் 
+        .logo-icon {
+            font-size: 65px;
+            color: #0056b3; /* நீல நிற பின் */
+           /* background: #ffffff;  பின்னுக்குள் வெள்ளை நிற பேக்ரவுண்ட் 
+            width: 90px;
+            height: 90px;
+            line-height: 90px;
+            border-radius: 50%;
+            margin: 0 auto 20px auto;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }*/
+        .logo-icon{
+
+            position:relative;
+            width: 112px;
+            height: 112px;
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .pin{
+            font-size: 135px;
+            color: #0056b3;
+        }
+        .globe{
+            position: absolute;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 75px;
+            color: white;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: bold;
+            color: #111827; /* கருப்பு/டார்க் நிற தலைப்பு */
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        p {
+            font-size: 16px;
+            color: #374151; /* லேசான சாம்பல் நிற சப்டெக்ஸ்ட் */
+            margin-bottom: 35px;
+            font-weight: 500;
+        }
+
+        /* Get Started பட்டன் */
+        .btn-get-started {
+            display: inline-block;
+            background-color: #0056b3;
+            color: white;
+            padding: 12px 35px;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: background 0.3s ease;
+        }
+
+        .btn-get-started:hover {
+            background-color: #004085;
+        }
+    </style>
+</head>
+<body>
+
+
+<div class="splash-content">
+    <!-- லோகோ ஐகான் (வெள்ளை வட்டத்திற்குள் நீல நிற பின்) -->
+    <div class="logo-icon">
+        <i class="fa-solid fa-location-dot pin"></i>
+        <i class="fa-solid fa-earth-americas globe"></i>
+    </div>
+    
+    <!-- தலைப்பு மற்றும் வாசகம் -->
+    <h1>Tourist Guide &<br>Local Language Translator</h1>
+    <p>Explore. Translate. Travel.</p>
+    
+    <!-- Get Started பட்டன் -->
+    <a href="login.php" class="btn-get-started">Get Started</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tourist Guide & Local Language Translator</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ================= MAIN APP SHELL ================= -->
+<section id="screen-app" class="screen app-shell active">
+  <aside class="sidebar">
+    <div class="sidebar-logo">🌍 <span>TourGuide</span></div>
+    <nav>
+      <button class="nav-item active" data-target="home">🏠 <span>Home</span></button>
+      <button class="nav-item" data-target="explore">🔎 <span>Explore</span></button>
+      <button class="nav-item" data-target="translator">🈯 <span>Translate</span></button>
+      <button class="nav-item" data-target="assistant">🤖 <span>AI Assistant</span></button>
+      <button class="nav-item" data-target="planner">🗓️ <span>Trip Planner</span></button>
+      <button class="nav-item" data-target="favorites">❤️ <span>Favorites</span></button>
+      <button class="nav-item" data-target="profile">👤 <span>Profile</span></button>
+      <button class="nav-item" data-target="settings">⚙️ <span>Settings</span></button>
+    </nav>
+    <button class="logout-side" id="logout-btn">🚪 Logout</button>
+  </aside>
+
+  <main class="content">
+    <!-- ---------- HOME ---------- -->
+    <div class="page active" id="page-home">
+      <div class="top-bar">
+        <div class="search-box">🔍 <input placeholder="Search tourist places..."></div>
+        <div class="top-icons">🔔 <span class="avatar-mini" id="home-avatar">P</span></div>
+      </div>
+      <h2 class="greeting">Hello, Traveler! 👋</h2>
+      <p class="muted">Where do you want to explore today?</p>
+
+      <div class="quick-actions">
+        <div class="qa-card qa-green" data-target="explore">📍<span>Nearby Attractions</span></div>
+        <div class="qa-card qa-purple" data-target="translator">🈯<span>Language Translator</span></div>
+        <div class="qa-card qa-orange" data-target="assistant">🤖<span>AI Travel Assistant</span></div>
+        <div class="qa-card qa-blue" data-target="planner">🗓️<span>Trip Planner</span></div>
+        <div class="qa-card qa-red">🚨<span>Emergency Contacts</span></div>
+        <div class="qa-card qa-teal">🚌<span>Local Transport</span></div>
+      </div>
+
+      <div class="section-header"><h3>Explore by Category</h3><a href="#" class="view-all" data-target="explore">View All</a></div>
+      <div class="category-row">
+        <div class="cat-pill">🛕<span>Temples</span></div>
+        <div class="cat-pill">🏖️<span>Beaches</span></div>
+        <div class="cat-pill">⛰️<span>Hill Stations</span></div>
+        <div class="cat-pill">🏛️<span>Museums</span></div>
+        <div class="cat-pill">🌳<span>Parks</span></div>
+      </div>
+
+      <div class="section-header"><h3>Popular Places</h3><a href="#" class="view-all" data-target="explore">View All</a></div>
+      <div class="place-grid" id="popular-places"></div>
+    </div>
+
+    <!-- ---------- EXPLORE ---------- -->
+    <div class="page" id="page-explore">
+      <div class="page-header"><h2>Explore</h2><div class="search-box">🔍 <input placeholder="Search destinations..."></div></div>
+      <div class="explore-grid" id="explore-grid"></div>
+    </div>
+
+    <!-- ---------- PLACE DETAILS ---------- -->
+    <div class="page" id="page-details">
+      <button class="back-btn" data-target="explore">← Back</button>
+      <div class="details-layout">
+        <div class="details-main">
+          <div class="hero-banner" id="details-hero"></div>
+          <div class="details-title-row">
+            <div>
+              <h2 id="details-name"></h2>
+              <p class="muted" id="details-location"></p>
+            </div>
+            <div class="details-actions">
+              <span id="details-fav-btn" style="cursor:pointer; font-size:24px;" title="Toggle Favorite">♡</span>
+              <span id="details-share-btn" style="cursor:pointer; font-size:20px;" title="Share link" onclick="navigator.clipboard.writeText(window.location.href); alert('Destination link copied to clipboard!');">⤴</span>
+            </div>
+          </div>
+          <div class="rating" id="details-rating"></div>
+          <div class="badge-row">
+            <div class="badge">🕒 <span>Timings<br><b id="details-timing"></b></span></div>
+            <div class="badge">🎟️ <span>Entry Fee<br><b id="details-fee"></b></span></div>
+            <div class="badge">📅 <span>Best Time<br><b id="details-best"></b></span></div>
+          </div>
+          <h3>About</h3>
+          <p id="details-about" class="about-text"></p>
+
+          <div id="details-main-map" style="margin-top:20px;"></div>
+
+          <hr style="margin:24px 0 16px 0; border:0; border-top:1px solid #e2e8f0;">
+          <h3>User Reviews &amp; Ratings</h3>
+          <div id="reviews-list-container" style="margin-top:12px; display:flex; flex-direction:column; gap:10px;"></div>
+
+          <div class="review-form-box" style="margin-top:20px; background:#f8fafc; padding:18px; border-radius:12px; border:1px solid #e2e8f0;">
+            <h4 style="margin-bottom:8px; font-size:15px;">Write a Review &amp; Rate this place</h4>
+            <div class="star-rating-select" id="star-rating-select" style="font-size:24px; color:#cbd5e1; cursor:pointer; margin-bottom:10px; display:flex; align-items:center; gap:4px;">
+              <span class="star-btn" data-star="1">★</span>
+              <span class="star-btn" data-star="2">★</span>
+              <span class="star-btn" data-star="3">★</span>
+              <span class="star-btn" data-star="4">★</span>
+              <span class="star-btn" data-star="5">★</span>
+              <span id="selected-rating-text" style="font-size:13px; color:#64748b; margin-left:8px; font-weight:normal;">Select rating</span>
+            </div>
+            <textarea id="review-comment" placeholder="Share your experience about this destination..." style="width:100%; height:75px; padding:10px; border-radius:8px; border:1px solid #cbd5e1; font-size:13px; font-family:inherit; outline:none; resize:none;"></textarea>
+            <button type="button" id="submit-review-btn" class="btn-primary" style="margin-top:10px; padding:9px 20px; font-size:13px;">Submit Review</button>
+          </div>
+        </div>
+        <div class="details-side">
+          <h3>Location Details</h3>
+          <div id="details-map-container" style="margin-bottom:16px;">
+            <a href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" style="text-decoration:none; display:block;">
+              <div class="map-placeholder" id="map-placeholder" style="cursor:pointer; background:#e0f2fe; border:1px dashed #0284c7; color:#0369a1; padding:16px; border-radius:12px; text-align:center; font-weight:600;">
+                🗺️ Open in Google Maps ↗
+              </div>
+            </a>
+          </div>
+          <h3>Nearby Attractions</h3>
+          <div class="nearby-list" id="details-nearby"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- TRANSLATOR ---------- -->
+    <div class="page" id="page-translator">
+      <h2>Language Translator</h2>
+      <div class="translator-panel">
+        <div class="lang-select-row">
+          <select id="lang-from">
+            <option>English</option><option>Hindi</option><option>Tamil</option><option>Spanish</option><option>French</option><option>Japanese</option>
+          </select>
+          <button id="swap-lang" class="swap-btn">⇄</button>
+          <select id="lang-to">
+            <option>Tamil</option><option>English</option><option>Hindi</option><option>Spanish</option><option>French</option><option>Japanese</option>
+          </select>
+        </div>
+        <div class="translator-io">
+          <div class="io-box">
+            <textarea id="text-input" placeholder="Type a phrase, e.g. Where is the nearest bus stand?"></textarea>
+            <div class="io-tools">🔊 📋</div>
+          </div>
+          <div class="io-box output">
+            <div id="text-output" class="output-text">Translation will appear here…</div>
+            <div class="io-tools">🔊 📋</div>
+          </div>
+        </div>
+        <button id="translate-btn" class="btn-primary" style="max-width:220px">Translate</button>
+      </div>
+      <div class="translator-modes">
+        <div class="mode-card">🎙️<span>Voice Translator</span></div>
+        <div class="mode-card">📷<span>Camera Translator</span></div>
+        <div class="mode-card">💬<span>Conversation Mode</span></div>
+      </div>
+    </div>
+
+    <!-- ---------- AI ASSISTANT ---------- -->
+    <div class="page" id="page-assistant">
+      <h2>AI Travel Assistant 🤖</h2>
+      <p class="muted" style="margin-bottom:12px;">Ask me anything about trip itineraries, top temples, beaches, local food, budget estimates, or emergency contacts!</p>
+
+      <!-- Guidance Instructions Banner -->
+      <div class="ai-guidance-box" style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:12px; padding:12px 16px; margin-bottom:16px; font-size:13px; color:#1e40af; display:flex; align-items:center; gap:12px;">
+        <span style="font-size:24px;">💡</span>
+        <div>
+          <b>Quick Tip:</b> Tap any quick prompt chip below or type questions like <i>"Plan a 2-day trip to Ooty"</i> or <i>"Best temples in Madurai"</i> to get instant travel guidance!
+        </div>
+      </div>
+
+      <!-- Quick Suggestion Chips -->
+      <div class="quick-prompts-row" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
+        <button type="button" class="ai-prompt-chip" data-prompt="Top temples in Madurai">🛕 Top temples in Madurai</button>
+        <button type="button" class="ai-prompt-chip" data-prompt="2-day Ooty trip plan">⛰️ 2-day Ooty trip plan</button>
+        <button type="button" class="ai-prompt-chip" data-prompt="Best beaches in Chennai">🏖️ Best beaches in Chennai</button>
+        <button type="button" class="ai-prompt-chip" data-prompt="Local transport in Tamil Nadu">🚌 Bus &amp; Rail transport</button>
+        <button type="button" class="ai-prompt-chip" data-prompt="Emergency helpline numbers">🚨 Emergency safety tips</button>
+        <button type="button" class="ai-prompt-chip" data-prompt="Local South Indian food recommendations">🍽️ Local food tips</button>
+      </div>
+
+      <div class="chat-window" id="chat-window">
+        <div class="chat-bubble bot">Hi! I'm your AI Travel Assistant. How can I help you today? Feel free to tap a quick prompt above or type your question below!</div>
+      </div>
+      <form id="chat-form" class="chat-input-bar">
+        <input type="text" id="chat-input" placeholder="Ask about places, itineraries, budgets, food..." required>
+        <button type="button" id="chat-voice-btn" title="Voice Input" style="background:#0284c7; color:#fff;">🎙️</button>
+        <button type="submit">➤</button>
+      </form>
+    </div>
+
+    <!-- ---------- TRIP PLANNER ---------- -->
+    <div class="page" id="page-planner">
+      <h2>Plan Your Trip</h2>
+      <form id="planner-form" class="planner-form">
+        <label>Select City / Destination</label>
+        <input type="text" id="plan-city" placeholder="e.g. Switzerland, Thailand, New Delhi, Puducherry" required>
+        <label>Number of Days</label>
+        <select id="plan-days">
+          <option value="1">1 Day</option>
+          <option value="2" selected>2 Days</option>
+          <option value="3">3 Days</option>
+          <option value="5">5 Days</option>
+          <option value="7">7 Days</option>
+          <option value="custom">Custom Days...</option>
+        </select>
+        <input type="number" id="plan-days-custom" min="1" max="30" placeholder="e.g. 4, 6, 10 days" style="display:none; width:100%; padding:10px; border-radius:8px; border:1px solid #cbd5e1; margin-top:6px;">
+
+        <label>Budget Range</label>
+        <select id="plan-budget">
+          <option value="₹3,000 – ₹8,000 (Budget)">₹3,000 – ₹8,000 (Budget)</option>
+          <option value="₹8,000 – ₹20,000 (Moderate)" selected>₹8,000 – ₹20,000 (Moderate)</option>
+          <option value="₹20,000+ (Luxury)">₹20,000+ (Luxury)</option>
+          <option value="custom">Custom Budget...</option>
+        </select>
+        <input type="text" id="plan-budget-custom" placeholder="e.g. ₹15,000 or $1,000" style="display:none; width:100%; padding:10px; border-radius:8px; border:1px solid #cbd5e1; margin-top:6px;">
+
+        <label>Travel Type</label>
+        <select id="plan-type" style="margin-bottom:12px;"><option>Family</option><option>Solo</option><option>Couple</option><option>Friends</option></select>
+        
+        <div style="display:flex; gap:12px; margin-bottom:16px;">
+          <div style="flex:1;">
+            <label style="display:block; font-size:13px; margin-bottom:4px;">Adults</label>
+            <input type="number" id="plan-adults" min="1" value="2" style="width:100%; padding:8px; border-radius:8px; border:1px solid #cbd5e1; font-size:14px;">
+          </div>
+          <div style="flex:1;">
+            <label style="display:block; font-size:13px; margin-bottom:4px;">Kids</label>
+            <input type="number" id="plan-kids" min="0" value="0" style="width:100%; padding:8px; border-radius:8px; border:1px solid #cbd5e1; font-size:14px;">
+          </div>
+          <div style="flex:1;">
+            <label style="display:block; font-size:13px; margin-bottom:4px;">Grandparents</label>
+            <input type="number" id="plan-grandparents" min="0" value="0" style="width:100%; padding:8px; border-radius:8px; border:1px solid #cbd5e1; font-size:14px;">
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary" style="margin-top:10px;">Generate Itinerary ✨</button>
+      </form>
+    </div>
+
+    <!-- ---------- ITINERARY ---------- -->
+    <div class="page" id="page-itinerary">
+      <button class="back-btn" data-target="planner">← Back</button>
+      <h2 id="itinerary-title">Your Trip Itinerary</h2>
+      
+      <!-- Cost Estimation & Summary Report Container -->
+      <div id="itinerary-cost-summary" style="display:none; margin-bottom:20px; padding:16px; background:#f0f9ff; border:1px solid #bae6fd; border-radius:12px;"></div>
+
+      <div class="day-tabs" id="day-tabs"></div>
+      <div class="timeline" id="itinerary-timeline"></div>
+    </div>
+
+    <!-- ---------- FAVORITES ---------- -->
+    <div class="page" id="page-favorites">
+      <h2>My Favorites</h2>
+      <div class="tab-row">
+        <button class="tab-btn active" data-tab="places">Places</button>
+        <button class="tab-btn" data-tab="routes">Routes</button>
+      </div>
+      <div class="fav-grid" id="fav-places"></div>
+      <div class="fav-grid" id="fav-routes" style="display:none"></div>
+    </div>
+
+    <!-- ---------- PROFILE ---------- -->
+    <div class="page" id="page-profile">
+      <div class="profile-header">
+        <div class="avatar-big" id="profile-avatar">P</div>
+        <div>
+          <h2 id="profile-name">Priyanka K</h2>
+          <p class="muted" id="profile-email">priyanka22@gmail.com</p>
+        </div>
+      </div>
+      <div class="settings-list">
+        <div class="settings-row">👤 Personal Information <span>›</span></div>
+        <div class="settings-row">🌐 Language Preference <span class="row-val">English ›</span></div>
+        <div class="settings-row">🌙 Dark Mode <label class="switch"><input type="checkbox" id="dark-toggle"><span class="slider"></span></label></div>
+        <div class="settings-row">❓ Help &amp; Support <span>›</span></div>
+        <div class="settings-row">ℹ️ About Us <span>›</span></div>
+      </div>
+      <button class="logout-btn-wide" id="logout-btn-2">↩ Logout</button>
+    </div>
+
+    <!-- ---------- SETTINGS ---------- -->
+    <div class="page" id="page-settings">
+      <h2>Settings</h2>
+      <div class="settings-list">
+        <div class="settings-row">🌐 Language Preference <span class="row-val">English ›</span></div>
+        <div class="settings-row">🔒 Change Password <span>›</span></div>
+        <div class="settings-row">🔔 Notification <label class="switch"><input type="checkbox" checked class="notif-toggle"><span class="slider"></span></label></div>
+        <div class="settings-row">🌙 Dark Mode <label class="switch"><input type="checkbox" id="dark-toggle-2"><span class="slider"></span></label></div>
+        <div class="settings-row">🔐 Privacy Policy <span>›</span></div>
+        <div class="settings-row">📄 Terms &amp; Conditions <span>›</span></div>
+        <div class="settings-row">❓ Help &amp; Support <span>›</span></div>
+        <div class="settings-row">ℹ️ About Us <span>›</span></div>
+      </div>
+    </div>
+
+  </main>
+</section>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/script.js"></script>
+</body>
+</html>
